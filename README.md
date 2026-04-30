@@ -191,8 +191,10 @@ python -m pytest
 Da bo sung 2 workflow:
 - `.github/workflows/release-please.yml` cho auto-semver + changelog
 - `.github/workflows/release.yml` cho build/publish artifacts khi release da publish
+- `.github/workflows/pr-title-lint.yml` de enforce Conventional Commit tren PR title
 
 - `release-please` chay tren nhanh `main`, tu dong tao Release PR va de xuat bump version
+- PR title duoc validate tu dong theo Conventional Commits (fail check neu sai format)
 - Re-run quality gates (ruff, black, mypy, pytest)
 - Build package artifacts (`.whl`, `.tar.gz`)
 - Build & push Docker image len GHCR: `ghcr.io/<owner>/<repo>`
