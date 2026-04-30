@@ -121,7 +121,7 @@ CI se:
 ruff check .
 black --check .
 mypy src
-python -m pytest -q
+python -m pytest
 ```
 
 Hoac chay pre-commit:
@@ -142,4 +142,63 @@ Run:
 
 ```bash
 docker run --rm github-repo-analyzer:local
+```
+
+Container hardening:
+- Chay bang non-root user (`appuser`, uid 10001)
+- Co `HEALTHCHECK` goi `python src/healthcheck.py`
+
+## 11) Production Pack v3
+
+Da bo sung:
+- `Makefile` cho workflow team backend quen thuoc
+- `justfile` (thuan tien tren Windows/PowerShell)
+- `pytest-cov` + coverage gate (`--cov-fail-under=30`, co the tang dan khi test suite lon hon)
+- Docker hardening: non-root user + healthcheck
+
+Lenh nhanh:
+
+```bash
+make check
+```
+
+hoac:
+
+```bash
+just check
+```
+
+## 12) Production Pack v4
+
+Da bo sung:
+- Test suite mo rong cho `factory`, `observer/logging`, `sqlite repository`, `service`, `healthcheck`
+- Coverage gate tang len `60%` voi `pytest-cov`
+- GitHub Actions them `build` job:
+  - Build Python package (`python -m build`)
+  - Upload artifact `dist/`
+  - Build Docker image de verify release readiness
+
+Lenh local cho V4:
+
+```bash
+make build-package
+make docker-build
+python -m pytest
+```
+
+## 13) Release-ready
+
+Da bo sung workflow release: `.github/workflows/release.yml`
+
+- Trigger khi push tag `v*` (vi du `v0.1.0`) hoac chay thu cong `workflow_dispatch`
+- Re-run quality gates (ruff, black, mypy, pytest)
+- Build package artifacts (`.whl`, `.tar.gz`)
+- Build & push Docker image len GHCR: `ghcr.io/<owner>/<repo>`
+- Tao GitHub Release va attach files trong `dist/`
+
+Lenh tao release:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
 ```
