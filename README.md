@@ -188,15 +188,30 @@ python -m pytest
 
 ## 13) Release-ready
 
-Da bo sung workflow release: `.github/workflows/release.yml`
+Da bo sung 2 workflow:
+- `.github/workflows/release-please.yml` cho auto-semver + changelog
+- `.github/workflows/release.yml` cho build/publish artifacts khi release da publish
 
-- Trigger khi push tag `v*` (vi du `v0.1.0`) hoac chay thu cong `workflow_dispatch`
+- `release-please` chay tren nhanh `main`, tu dong tao Release PR va de xuat bump version
 - Re-run quality gates (ruff, black, mypy, pytest)
 - Build package artifacts (`.whl`, `.tar.gz`)
 - Build & push Docker image len GHCR: `ghcr.io/<owner>/<repo>`
 - Tao GitHub Release va attach files trong `dist/`
 
-Lenh tao release:
+### Conventional Commits (de auto-semver)
+
+- `feat:` -> bump **minor**
+- `fix:` -> bump **patch**
+- `feat!:` hoac co `BREAKING CHANGE:` -> bump **major**
+
+Vi du:
+
+```bash
+git commit -m "feat: add impact scoring strategy"
+git commit -m "fix: handle GitHub rate limit retry"
+```
+
+Lenh release thu cong (neu can):
 
 ```bash
 git tag v0.1.0
