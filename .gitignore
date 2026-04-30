@@ -8,3 +8,4 @@ issues_cache.db
 logs/
 report_*.json
 report_*.md
+*.egg-info/

@@ -1,6 +1,0 @@
-clients
-core
-domain
-patterns
-repository
-services
